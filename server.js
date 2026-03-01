@@ -323,7 +323,7 @@ function getLocalIp() {
 
 server.listen(PORT, () => {
     const localIp = getLocalIp();
-    console.log(`\n  🎮 Beneath the Surface`);
+    console.log(`\n  🎮 Echoes from Below`);
     console.log(`  Server running on http://localhost:${PORT}`);
     console.log(`  Join other players on the same network at: http://${localIp}:${PORT}`);
     console.log(`  (Note: All players must be on the same Wi-Fi/Network)\n`);
