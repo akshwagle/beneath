@@ -29,8 +29,18 @@ export class NetClient {
     connect() {
         return new Promise((resolve, reject) => {
             // Connect to same host the page was served from
-            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const url = `${protocol}//${window.location.host}`;
+            // Connect to same host the page was served from, OR a custom server via URL params
+            const urlParams = new URLSearchParams(window.location.search);
+            const customServer = urlParams.get('server');
+
+            let url = '';
+            if (customServer) {
+                // If they provided ?server=my-render-app.onrender.com
+                url = `wss://${customServer}`;
+            } else {
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                url = `${protocol}//${window.location.host}`;
+            }
 
             try {
                 this.ws = new WebSocket(url);
