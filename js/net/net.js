@@ -29,17 +29,16 @@ export class NetClient {
     connect() {
         return new Promise((resolve, reject) => {
             // Connect to same host the page was served from
-            // Connect to same host the page was served from, OR a custom server via URL params
-            const urlParams = new URLSearchParams(window.location.search);
-            const customServer = urlParams.get('server');
-
+            // Determine the WebSocket URL based on where the frontend is hosted
             let url = '';
-            if (customServer) {
-                // If they provided ?server=my-render-app.onrender.com
-                url = `wss://${customServer}`;
+
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                // If we are developing locally, connect to the local server
+                url = 'ws://localhost:3000';
             } else {
-                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                url = `${protocol}//${window.location.host}`;
+                // Production: If we are on Vercel or anywhere else on the web, 
+                // connect to the persistent Render backend
+                url = 'wss://beneath.onrender.com';
             }
 
             try {
