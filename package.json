@@ -1,0 +1,13 @@
+{
+  "name": "beneath-the-surface",
+  "version": "1.0.0",
+  "description": "A physics-based co-op game where three characters, bound by a short rope, must manage their combined weight and balance to survive the underworld.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}
